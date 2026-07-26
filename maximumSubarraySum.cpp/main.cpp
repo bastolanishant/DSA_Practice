@@ -6,23 +6,17 @@ using namespace std;
 int main(){
     int arr[] = {1, 2, 3, 4, 5};
     int n = 5;
+    int currSum;
+    int maxSum = INT_MIN;
 
     for(int st = 0; st<n; st++){
+        currSum = 0;
         for(int end = st; end<n; end++){
-            for(int i = st; i<=end; i++){
-                cout << arr[i];
-            }
-            cout << " ";
-        }
-        cout << endl;
+            currSum += arr[end];
+            maxSum = max(currSum , maxSum);
+             }
     }
-
-
-
-
-
-
-
-    return 0;
+    cout << "Maximum Subarray sum is: " << maxSum << endl;
+   return 0;
 
 }
