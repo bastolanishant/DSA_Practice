@@ -1,0 +1,21 @@
+// Kadane's Algorithm (most optimized way to solve maximum subarray sum)
+
+#include <iostream>
+using namespace std;
+
+int main(){
+    int arr[] = {1, 2, 3, 4, 5};
+    int n = 5;
+    int currSum;
+    int maxSum = INT_MIN;
+
+    for(int st = 0; st<n; st++){
+        currSum = 0;
+        for(int end = st; end<n; end++){
+            currSum += arr[end];
+            maxSum = max(currSum, maxSum);
+        }
+    }
+    cout << maxSum;
+    return 0;
+}
